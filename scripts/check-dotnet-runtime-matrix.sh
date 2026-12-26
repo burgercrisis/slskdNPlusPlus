@@ -104,7 +104,6 @@ tag_dispatch_only = (
 approved_tag_runner_labels = {
     "ubuntu-latest",
     "ubuntu-24.04-arm",
-    "macos-15-intel",
     "windows-latest",
 }
 tag_public_enabled = (
