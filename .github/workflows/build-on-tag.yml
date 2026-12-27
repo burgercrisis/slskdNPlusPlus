@@ -1582,12 +1582,12 @@ jobs:
           VERSION="${{ needs.parse.outputs.version }}"
           TAG="${{ needs.parse.outputs.version }}"
           
-          git clone https://x-access-token:${GH_TOKEN}@github.com/snapetech/homebrew-slskdn.git tap
+          git clone https://x-access-token:${GH_TOKEN}@github.com/burgercrisis/homebrew-slskdNPlusPlus.git tap
           cd tap
           cat > Formula/slskdn.rb <<EOF
           class Slskdn < Formula
             desc "Unofficial slskd fork with batteries-included Soulseek features"
-            homepage "https://github.com/snapetech/slskdn"
+            homepage "https://github.com/burgercrisis/slskdNPlusPlus"
             license "AGPL-3.0-or-later"
             version "${VERSION}"
             url "https://github.com/${{ github.repository }}/releases/download/${TAG}/slskdn-main-linux-glibc-x64.zip"
