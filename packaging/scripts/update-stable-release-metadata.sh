@@ -37,7 +37,7 @@ class Slskdn < Formula
   license "AGPL-3.0-or-later"
   version "$VERSION"
   on_linux do
-    url "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
+    url "https://github.com/burgercrisis/slskdNPlusPlus/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
     sha256 "$LINUX_X64_HEX"
   end
   def install
@@ -59,11 +59,7 @@ class Slskdn < Formula
   version "$VERSION"
 
   on_linux do
-    url "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
-    sha256 "$LINUX_X64_HEX"
-  end
-
-  def install
+    url "https://github.com/burgercrisis/slskdNPlusPlus/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
     libexec.install Dir["*"]
     (bin/"slskd").write_exec_script libexec/"slskd"
     (bin/"slskdn").write_exec_script libexec/"slskd"
