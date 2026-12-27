@@ -24,7 +24,7 @@ hex_to_sri() {
 LINUX_X64_SRI="$(hex_to_sri "$LINUX_X64_HEX")"
 LINUX_ARM64_SRI="$(hex_to_sri "$LINUX_ARM64_HEX")"
 WIN_X64_SRI="$(hex_to_sri "$WIN_X64_HEX")"
-WIN_URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/slskdn-main-win-x64.zip"
+WIN_URL="https://github.com/burgercrisis/slskdNPlusPlus/releases/download/${RELEASE_TAG}/slskdn-main-win-x64.zip"
 PKGVER_DOTTED="${VERSION//-/.}"
 VERSION_REGEX='[0-9][0-9.]*-slskdn\.[0-9]\+'
 
