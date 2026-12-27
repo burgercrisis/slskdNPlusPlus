@@ -15,15 +15,14 @@ fi
 
 case "$CHANNEL" in
     stable)
-        PACKAGE_IDENTIFIER="snapetech.slskdn"
-        FILE_BASENAME="snapetech.slskdn"
-        PACKAGE_NAME="slskdN"
+        PACKAGE_IDENTIFIER="burgercrisis.slskdNPlusPlus"
+        FILE_BASENAME="burgercrisis.slskdNPlusPlus"
+        PACKAGE_NAME="slskdNPlusPlus"
         MONIKER="slskdn"
         COMMAND_ALIAS="slskdn"
         SHORT_DESCRIPTION="Soulseek client with built-in SongID and Discovery Graph"
         DESCRIPTION=$(cat <<'EOF'
-slskdN is an unofficial batteries-included fork of slskd that makes identity
-and discovery first-class features for Soulseek.
+slskdn++ is an unofficial fork of slskd that treats identity and discovery as first-class product features instead of external scripts.
 
 Stable features include:
 - SongID for YouTube, Spotify, text, and local-file identification
@@ -35,10 +34,10 @@ EOF
         RELEASE_NOTES=$(cat <<EOF
 Stable Release $VERSION
 
-See https://github.com/snapetech/slskdn/releases/tag/$RELEASE_TAG for details.
+See https://github.com/burgercrisis/slskdNPlusPlus/releases/tag/$RELEASE_TAG for details.
 EOF
 )
-        RELEASE_NOTES_URL="https://github.com/snapetech/slskdn/releases/tag/$RELEASE_TAG"
+        RELEASE_NOTES_URL="https://github.com/burgercrisis/slskdNPlusPlus/releases/tag/$RELEASE_TAG"
         ;;
     *)
         echo "Unknown channel: $CHANNEL"
@@ -85,12 +84,12 @@ PackageIdentifier: $PACKAGE_IDENTIFIER
 PackageVersion: "$WINGET_VERSION"
 PackageLocale: en-US
 Publisher: slskdN Team
-PublisherUrl: https://github.com/snapetech
-PublisherSupportUrl: https://github.com/snapetech/slskdn/issues
-PackageName: $PACKAGE_NAME
-PackageUrl: https://github.com/snapetech/slskdn
-License: AGPL-3.0-or-later
-LicenseUrl: https://github.com/snapetech/slskdn/blob/main/LICENSE
+PublisherUrl: https://github.com/burgercrisis/slskdNPlusPlus
+        PublisherSupportUrl: https://github.com/burgercrisis/slskdNPlusPlus/issues
+        PackageName: $PACKAGE_NAME
+        PackageUrl: https://github.com/burgercrisis/slskdNPlusPlus
+        License: AGPL-3.0-or-later
+        LicenseUrl: https://github.com/burgercrisis/slskdNPlusPlus/blob/main/LICENSE
 ShortDescription: $SHORT_DESCRIPTION
 Description: |-
 $(printf '%s\n' "$DESCRIPTION" | sed 's/^/  /')

@@ -15,7 +15,7 @@ year="${BASH_REMATCH[1]}"
 month_number="$((10#${BASH_REMATCH[2]}))"
 day_hour="${BASH_REMATCH[3]}${BASH_REMATCH[4]}"
 cloudron_version="${year}.${month_number}.${day_hour}"
-image="docker.io/snapetech/slskdn:${release_tag}"
+image="docker.io/burgercrisis/slskdNPlusPlus:${release_tag}"
 stable_image_version_file="packaging/docker/stable-image-version"
 manifest_file="packaging/cloudron/CloudronManifest.json"
 versions_file="packaging/cloudron/CloudronVersions.json"
@@ -53,7 +53,7 @@ jq --arg version "$cloudron_version" \
     '.versions[$version] = {creationDate: $created_at, manifest: ($manifest[0] + {dockerImage: $image}), publishState: "testing", ts: $created_at}' \
     "$versions_file" > "$temp_versions"
 
-sed -E "1s#^FROM docker.io/snapetech/slskdn:.*\$#FROM ${image}#" "$dockerfile" > "$temp_dockerfile"
+sed -E "1s#^FROM docker.io/burgercrisis/slskdNPlusPlus:.*\$#FROM ${image}#" "$dockerfile" > "$temp_dockerfile"
 if [[ "$(head -n 1 "$temp_dockerfile")" != "FROM ${image}" ]]; then
     echo "Could not update the Cloudron Dockerfile image." >&2
     exit 1
