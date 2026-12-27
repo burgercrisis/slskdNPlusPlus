@@ -1151,6 +1151,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Require Docker Hub publisher credentials for stable releases
+        if: env.HAS_DOCKERHUB == 'true'
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -1479,6 +1480,7 @@ jobs:
               "${VERSION}" \
               "${{ steps.hashes.outputs.linux_x64_hex }}" \
               "${{ steps.hashes.outputs.linux_arm64_hex }}" \
+              "${{ steps.hashes.outputs.win_x64_hex }}" \
               "${{ needs.parse.outputs.release_tag }}"
 
       - name: Verify Flake

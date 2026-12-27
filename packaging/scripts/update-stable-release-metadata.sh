@@ -8,13 +8,11 @@ cd "$ROOT"
 VERSION="${1:-}"
 LINUX_X64_HEX="${2:-}"
 LINUX_ARM64_HEX="${3:-}"
-MACOS_X64_HEX="${4:-}"
-MACOS_ARM64_HEX="${5:-}"
-WIN_X64_HEX="${6:-}"
-RELEASE_TAG="${7:-$VERSION}"
+WIN_X64_HEX="${4:-}"
+RELEASE_TAG="${5:-$VERSION}"
 
-if [[ -z "$VERSION" || -z "$LINUX_X64_HEX" || -z "$LINUX_ARM64_HEX" || -z "$MACOS_X64_HEX" || -z "$MACOS_ARM64_HEX" || -z "$WIN_X64_HEX" ]]; then
-    echo "Usage: $0 <version> <linux-glibc-x64-sha256-hex> <linux-glibc-arm64-sha256-hex> <macos-x64-sha256-hex> <macos-arm64-sha256-hex> <win-x64-sha256-hex> [release-tag]" >&2
+if [[ -z "$VERSION" || -z "$LINUX_X64_HEX" || -z "$LINUX_ARM64_HEX" || -z "$WIN_X64_HEX" ]]; then
+    echo "Usage: $0 <version> <linux-glibc-x64-sha256-hex> <linux-glibc-arm64-sha256-hex> <win-x64-sha256-hex> [release-tag]" >&2
     exit 1
 fi
 
@@ -25,9 +23,8 @@ hex_to_sri() {
 
 LINUX_X64_SRI="$(hex_to_sri "$LINUX_X64_HEX")"
 LINUX_ARM64_SRI="$(hex_to_sri "$LINUX_ARM64_HEX")"
-MACOS_X64_SRI="$(hex_to_sri "$MACOS_X64_HEX")"
-MACOS_ARM64_SRI="$(hex_to_sri "$MACOS_ARM64_HEX")"
-WIN_URL="https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-win-x64.zip"
+WIN_X64_SRI="$(hex_to_sri "$WIN_X64_HEX")"
+WIN_URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/slskdn-main-win-x64.zip"
 PKGVER_DOTTED="${VERSION//-/.}"
 VERSION_REGEX='[0-9][0-9.]*-slskdn\.[0-9]\+'
 
@@ -39,18 +36,8 @@ class Slskdn < Formula
   homepage "https://github.com/snapetech/slskdn"
   license "AGPL-3.0-or-later"
   version "$VERSION"
-  on_macos do
-    on_arm do
-      url "https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-osx-arm64.zip"
-      sha256 "$MACOS_ARM64_HEX"
-    end
-    on_intel do
-      url "https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-osx-x64.zip"
-      sha256 "$MACOS_X64_HEX"
-    end
-  end
   on_linux do
-    url "https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
+    url "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
     sha256 "$LINUX_X64_HEX"
   end
   def install
@@ -71,19 +58,8 @@ class Slskdn < Formula
   license "AGPL-3.0-or-later"
   version "$VERSION"
 
-  on_macos do
-    on_arm do
-      url "https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-osx-arm64.zip"
-      sha256 "$MACOS_ARM64_HEX"
-    end
-    on_intel do
-      url "https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-osx-x64.zip"
-      sha256 "$MACOS_X64_HEX"
-    end
-  end
-
   on_linux do
-    url "https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
+    url "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip"
     sha256 "$LINUX_X64_HEX"
   end
 
@@ -110,8 +86,6 @@ sed -i '/stableSources = {/,/};/s|url = "https://github.com/snapetech/slskdn/rel
 sed -i '/stableSources = {/,/};/s|url = "https://github.com/snapetech/slskdn/releases/download/.*/slskdn-main-linux[^"]*arm64.zip";|url = "https://github.com/snapetech/slskdn/releases/download/'"${RELEASE_TAG}"'/slskdn-main-linux-glibc-arm64.zip";|' flake.nix
 sed -i '/stableSources = {/,/};/s|sha256 = ".*"; # x86_64-linux (glibc)|sha256 = "'"${LINUX_X64_SRI}"'"; # x86_64-linux (glibc)|' flake.nix
 sed -i '/stableSources = {/,/};/s|sha256 = ".*"; # aarch64-linux (glibc)|sha256 = "'"${LINUX_ARM64_SRI}"'"; # aarch64-linux (glibc)|' flake.nix
-sed -i '/stableSources = {/,/};/s|sha256 = ".*"; # x86_64-darwin|sha256 = "'"${MACOS_X64_SRI}"'"; # x86_64-darwin|' flake.nix
-sed -i '/stableSources = {/,/};/s|sha256 = ".*"; # aarch64-darwin|sha256 = "'"${MACOS_ARM64_SRI}"'"; # aarch64-darwin|' flake.nix
 
 sed -i "s|^version: '.*'|version: '${VERSION}'|" packaging/snap/snapcraft.yaml
 sed -i "s|^    source: https://github.com/snapetech/slskdn/releases/download/.*/slskdn-main-linux-glibc-x64.zip|    source: https://github.com/snapetech/slskdn/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip|" packaging/snap/snapcraft.yaml
