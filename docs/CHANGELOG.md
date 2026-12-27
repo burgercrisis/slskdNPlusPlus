@@ -22,18 +22,37 @@ For dev or build tags, use the same logical version string embedded in the tag.
 
 ## [Unreleased]
 
+- Release notes generation now requires a `docs/CHANGELOG.md` section for tagged releases when more than 80 commits exist since the previous release.
+
+## [20261222-slskdn.355] — 2026-12-22
+
 - Test unattended Chocolatey installs and uninstalls on Windows before every package upload.
-
 - Fix Chocolatey downloads for releases with a leading v in the tag and support resubmitting a corrected package at the same version.
-
 - Use the published GitHub tag verbatim in Nix and Arch package sources, including tags with a leading v.
-
 - Run native release builds in Bash and produce the Windows ZIP with the Windows runner's .NET compression API.
-
 - CI: let trusted main-branch validation and release publishers use GitHub-hosted runners, while retaining private JIT for owner-PR validation.
 - CI: keep the public/private runner selection guards valid for GitHub Actions expressions.
 - Tests: wait for the poll-loop cancellation source's actual disposal instead of assuming its completion continuation runs first.
 - Release: add a Chocolatey publisher recovery switch so failed or queued package targets can be retried without rebuilding or republishing completed targets.
+- Custom theme designer with color wheel, randomizers, base-color locks, and two-axis canvas inner dial.
+- Login-triggered download retry sweep re-queues failed downloads when a peer comes online.
+- Peer/folder grouped transfer view with one-click folder download and pinned group stacking.
+- Load-all control for active transfer records and inline search detail editing.
+- Persistent search detail panels and transfer group pinning with unified controls.
+- Wishlist summary counters, save-to-wishlist from search detail, and wishlist deletion from search detail.
+- UI chips and expand-all controls for grouped transfers; auto-find more files opt-in.
+- Retry on Login chip in downloads header for one-click retry of failed downloads.
+- Theme system overhaul with palette scales, secondary accent from harmony rule, and body text readability.
+- Large download batching under body-size cap; Management API exempted from network-guard cap.
+- pnpm 12.23.0, eslint-plugin-import-x, and updated frontend dependencies.
+- Documentation: removed obsolete download plans, added plans for custom theme, large download fix, and peer-online retry.
+- PathGuard path traversal prevention; ContentSafety magic-byte detection; BindExposureAnalyzer startup hardening.
+- November 2026 security servicing: .NET 10.0.15, SDK 10.0.404, addresses CVE-2026-109475, CVE-2026-114146, CVE-2026-105544.
+- Transitive brace-expansion and AngleSharp patches; frontend dependency quarantine and publisher trust checks.
+- CI: validation artifacts minimized, local identity denylist scan restricted to trusted main dispatches.
+- Build/test/scan/package/release jobs use private ephemeral JIT runners.
+- .NET 11 SDK and runtime across all packaging channels and Docker images.
+- Footer branding corrected for fork attribution.
 
 ## [2026111723-slskdn.354] — 2026-11-17
 
