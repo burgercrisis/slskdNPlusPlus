@@ -66,8 +66,8 @@ jobs:
       - name: Align legacy stable tags to the organization image
         shell: bash
         env:
-          SOURCE_IMAGE: ghcr.io/snapetech-org/slskdn
-          TARGET_IMAGE: ghcr.io/snapetech/slskdn
+          SOURCE_IMAGE: ghcr.io/burgercrisis/slskdNPlusPlus
+          TARGET_IMAGE: ghcr.io/burgercrisis/slskdNPlusPlus
           SOURCE_TAG: latest
           ALIASES: latest main master
         run: |
