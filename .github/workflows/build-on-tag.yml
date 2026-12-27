@@ -1118,7 +1118,7 @@ jobs:
       )
     runs-on: ubuntu-latest
     env:
-      DOCKERHUB_IMAGE: snapetech/slskdn
+      DOCKERHUB_IMAGE: burgercrisis/slskdNPlusPlus
       HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     permissions:
       contents: read
@@ -1197,7 +1197,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           labels: |
-            org.opencontainers.image.source=https://github.com/snapetech-org/slskdN
+            org.opencontainers.image.source=https://github.com/burgercrisis/slskdNPlusPlus
           build-args: |
             VERSION=${{ needs.parse.outputs.version }}
           tags: ${{ steps.docker_tags.outputs.tags }}
