@@ -96,17 +96,17 @@ import re
 path = Path("packaging/flatpak/io.github.slskd.slskdn.yml")
 text = path.read_text()
 pattern = re.compile(
-    r"      # slskdN .*? asset slskdn-main-linux.*?zip\)\n"
+    r"      # slskdN .*? Linux glibc x64\n"
     r"      - type: archive\n"
-    r"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/.*/slskdn-main-linux.*?x64\.zip\n"
+    r"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/.*/slskdn-main-linux-glibc-x64\.zip\n"
     r"        sha256: [0-9a-f]{64}\n",
     re.S,
 )
 replacement = (
-    f"      # slskdN ${VERSION} Linux glibc x64 (asset slskdn-main-linux-glibc-x64.zip)\n"
+    f"      # slskdN {VERSION} Linux glibc x64\n"
     f"      - type: archive\n"
-    f"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip\n"
-    f"        sha256: ${LINUX_X64_HEX}\n"
+    f"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/{RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip\n"
+    f"        sha256: {LINUX_X64_HEX}\n"
 )
 text, count = pattern.subn(replacement, text, count=1)
 if count != 1:
