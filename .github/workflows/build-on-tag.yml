@@ -1173,10 +1173,10 @@ jobs:
         run: |
           {
             echo 'tags<<EOF'
-            echo 'ghcr.io/snapetech-org/slskdn:${{ needs.parse.outputs.version }}'
-            echo 'ghcr.io/snapetech-org/slskdn:master'
-            echo 'ghcr.io/snapetech-org/slskdn:latest'
-            echo 'ghcr.io/snapetech-org/slskdn:main'
+             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}'
+             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:master'
+             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:latest'
+             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:main'
             if [ "${HAS_DOCKERHUB}" = "true" ]; then
               echo "${DOCKERHUB_IMAGE}:${{ needs.parse.outputs.version }}"
               echo "${DOCKERHUB_IMAGE}:master"
@@ -1207,10 +1207,10 @@ jobs:
       - name: Summary
         run: |
           echo "✅ Published Docker images:"
-          echo "  - ghcr.io/snapetech-org/slskdn:${{ needs.parse.outputs.version }}"
-          echo "  - ghcr.io/snapetech-org/slskdn:master"
-          echo "  - ghcr.io/snapetech-org/slskdn:latest"
-          echo "  - ghcr.io/snapetech-org/slskdn:main"
+          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}"
+          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:master"
+          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:latest"
+          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:main"
           if [ "${HAS_DOCKERHUB}" = "true" ]; then
             echo "  - ${DOCKERHUB_IMAGE}:${{ needs.parse.outputs.version }}"
             echo "  - ${DOCKERHUB_IMAGE}:master"
@@ -1264,20 +1264,20 @@ jobs:
           platforms: linux/amd64
           push: true
           labels: |
-            org.opencontainers.image.source=https://github.com/snapetech-org/slskdN
+            org.opencontainers.image.source=https://github.com/burgercrisis/slskdNPlusPlus
           build-args: |
-            BASE_IMAGE=ghcr.io/snapetech-org/slskdn:${{ needs.parse.outputs.version }}
+            BASE_IMAGE=ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}
           tags: |
-            ghcr.io/snapetech-org/slskdn:${{ needs.parse.outputs.version }}-omnibus
-            ghcr.io/snapetech-org/slskdn:omnibus
+            ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}-omnibus
+            ghcr.io/burgercrisis/slskdNPlusPlus:omnibus
           cache-from: type=gha,scope=omnibus-testers-amd64
           cache-to: type=gha,mode=max,scope=omnibus-testers-amd64
 
       - name: Summary
         run: |
           echo "✅ Published omnibus testers Docker images:"
-          echo "  - ghcr.io/snapetech-org/slskdn:${{ needs.parse.outputs.version }}-omnibus"
-          echo "  - ghcr.io/snapetech-org/slskdn:omnibus"
+          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}-omnibus"
+          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:omnibus"
           echo
           echo "This image is linux/amd64 only and intentionally includes the heavyweight optional media toolchain."
 
