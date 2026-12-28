@@ -122,7 +122,7 @@ jobs:
           if [[ "$TAG" =~ ^build-(main|dev)-([A-Za-z0-9][A-Za-z0-9._-]*)$ ]]; then
             CHANNEL="${BASH_REMATCH[1]}"
             VERSION="${BASH_REMATCH[2]}"
-            RELEASE_TAG="$VERSION"
+            RELEASE_TAG="$TAG"
           elif [[ "$TAG" =~ ^v((([0-9]+\.[0-9]+\.[0-9]+)|([0-9]{8,10}))-slskdn\.[0-9]+)$ ]]; then
             CHANNEL=main
             VERSION="${BASH_REMATCH[1]}"
