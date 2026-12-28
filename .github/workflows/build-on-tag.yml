@@ -819,7 +819,7 @@ jobs:
             exit 0
           fi
 
-          copr_project="burgercrisis/slskdNPlusPlus"
+          copr_project="burgercrisis/slskdnplusplus"
           srpm="${SRPM_PATH:?Build SRPM step did not publish an SRPM path}"
           test -f "$srpm"
           echo "Uploading SRPM to COPR: $srpm"
@@ -1118,7 +1118,7 @@ jobs:
       )
     runs-on: ubuntu-latest
     env:
-      DOCKERHUB_IMAGE: burgercrisis/slskdNPlusPlus
+      DOCKERHUB_IMAGE: burgercrisis/slskdnplusplus
       HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     permissions:
       contents: read
@@ -1173,10 +1173,10 @@ jobs:
         run: |
           {
             echo 'tags<<EOF'
-             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}'
-             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:master'
-             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:latest'
-             echo 'ghcr.io/burgercrisis/slskdNPlusPlus:main'
+             echo 'ghcr.io/burgercrisis/slskdnplusplus:${{ needs.parse.outputs.version }}'
+             echo 'ghcr.io/burgercrisis/slskdnplusplus:master'
+             echo 'ghcr.io/burgercrisis/slskdnplusplus:latest'
+             echo 'ghcr.io/burgercrisis/slskdnplusplus:main'
             if [ "${HAS_DOCKERHUB}" = "true" ]; then
               echo "${DOCKERHUB_IMAGE}:${{ needs.parse.outputs.version }}"
               echo "${DOCKERHUB_IMAGE}:master"
@@ -1197,7 +1197,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           labels: |
-            org.opencontainers.image.source=https://github.com/burgercrisis/slskdNPlusPlus
+            org.opencontainers.image.source=https://github.com/burgercrisis/slskdnplusplus
           build-args: |
             VERSION=${{ needs.parse.outputs.version }}
           tags: ${{ steps.docker_tags.outputs.tags }}
@@ -1207,10 +1207,10 @@ jobs:
       - name: Summary
         run: |
           echo "✅ Published Docker images:"
-          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}"
-          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:master"
-          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:latest"
-          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:main"
+          echo "  - ghcr.io/burgercrisis/slskdnplusplus:${{ needs.parse.outputs.version }}"
+          echo "  - ghcr.io/burgercrisis/slskdnplusplus:master"
+          echo "  - ghcr.io/burgercrisis/slskdnplusplus:latest"
+          echo "  - ghcr.io/burgercrisis/slskdnplusplus:main"
           if [ "${HAS_DOCKERHUB}" = "true" ]; then
             echo "  - ${DOCKERHUB_IMAGE}:${{ needs.parse.outputs.version }}"
             echo "  - ${DOCKERHUB_IMAGE}:master"
@@ -1264,20 +1264,20 @@ jobs:
           platforms: linux/amd64
           push: true
           labels: |
-            org.opencontainers.image.source=https://github.com/burgercrisis/slskdNPlusPlus
+            org.opencontainers.image.source=https://github.com/burgercrisis/slskdnplusplus
           build-args: |
-            BASE_IMAGE=ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}
+            BASE_IMAGE=ghcr.io/burgercrisis/slskdnplusplus:${{ needs.parse.outputs.version }}
           tags: |
-            ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}-omnibus
-            ghcr.io/burgercrisis/slskdNPlusPlus:omnibus
+            ghcr.io/burgercrisis/slskdnplusplus:${{ needs.parse.outputs.version }}-omnibus
+            ghcr.io/burgercrisis/slskdnplusplus:omnibus
           cache-from: type=gha,scope=omnibus-testers-amd64
           cache-to: type=gha,mode=max,scope=omnibus-testers-amd64
 
       - name: Summary
         run: |
           echo "✅ Published omnibus testers Docker images:"
-          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:${{ needs.parse.outputs.version }}-omnibus"
-          echo "  - ghcr.io/burgercrisis/slskdNPlusPlus:omnibus"
+          echo "  - ghcr.io/burgercrisis/slskdnplusplus:${{ needs.parse.outputs.version }}-omnibus"
+          echo "  - ghcr.io/burgercrisis/slskdnplusplus:omnibus"
           echo
           echo "This image is linux/amd64 only and intentionally includes the heavyweight optional media toolchain."
 
@@ -1587,7 +1587,7 @@ jobs:
           cat > Formula/slskdn.rb <<EOF
           class Slskdn < Formula
             desc "Unofficial slskd fork with batteries-included Soulseek features"
-            homepage "https://github.com/burgercrisis/slskdNPlusPlus"
+            homepage "https://github.com/burgercrisis/slskdnplusplus"
             license "AGPL-3.0-or-later"
             version "${VERSION}"
             url "https://github.com/${{ github.repository }}/releases/download/${TAG}/slskdn-main-linux-glibc-x64.zip"

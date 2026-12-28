@@ -91,7 +91,11 @@ sed -i "s|# slskdN .* Linux .* x64|# slskdN ${VERSION} Linux glibc x64|" packagi
 sed -i "s|# Install slskdN (from .*: slskd, slskd.dll, deps, wwwroot)|# Install slskdN (from slskdn-main-linux-glibc-x64.zip: slskd, slskd.dll, deps, wwwroot)|" packaging/flatpak/io.github.slskd.slskdn.yml
 python3 - <<PY_FLATPAK
 from pathlib import Path
-import re
+import os, re
+
+version = os.environ["VERSION"]
+release_tag = os.environ["RELEASE_TAG"]
+linux_x64_hex = os.environ["LINUX_X64_HEX"]
 
 path = Path("packaging/flatpak/io.github.slskd.slskdn.yml")
 text = path.read_text()
@@ -103,10 +107,10 @@ pattern = re.compile(
     re.S,
 )
 replacement = (
-    f"      # slskdN {VERSION} Linux glibc x64\n"
+    f"      # slskdN {version} Linux glibc x64\n"
     f"      - type: archive\n"
-    f"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/{RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip\n"
-    f"        sha256: {LINUX_X64_HEX}\n"
+    f"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/{release_tag}/slskdn-main-linux-glibc-x64.zip\n"
+    f"        sha256: {linux_x64_hex}\n"
 )
 text, count = pattern.subn(replacement, text, count=1)
 if count != 1:
