@@ -1475,6 +1475,7 @@ jobs:
       - name: Update Metadata Files
         run: |
           VERSION="${{ needs.parse.outputs.version }}"
+          export VERSION
           chmod +x packaging/scripts/update-stable-release-metadata.sh
             bash packaging/scripts/update-stable-release-metadata.sh \
               "${VERSION}" \
