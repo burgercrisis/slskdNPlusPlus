@@ -1474,15 +1474,18 @@ jobs:
 
       - name: Update Metadata Files
         run: |
-          VERSION="${{ needs.parse.outputs.version }}"
-          export VERSION
+          export VERSION="${{ needs.parse.outputs.version }}"
+          export LINUX_X64_HEX="${{ steps.hashes.outputs.linux_x64_hex }}"
+          export LINUX_ARM64_HEX="${{ steps.hashes.outputs.linux_arm64_hex }}"
+          export WIN_X64_HEX="${{ steps.hashes.outputs.win_x64_hex }}"
+          export RELEASE_TAG="${{ needs.parse.outputs.release_tag }}"
           chmod +x packaging/scripts/update-stable-release-metadata.sh
-            bash packaging/scripts/update-stable-release-metadata.sh \
-              "${VERSION}" \
-              "${{ steps.hashes.outputs.linux_x64_hex }}" \
-              "${{ steps.hashes.outputs.linux_arm64_hex }}" \
-              "${{ steps.hashes.outputs.win_x64_hex }}" \
-              "${{ needs.parse.outputs.release_tag }}"
+          bash packaging/scripts/update-stable-release-metadata.sh \
+            "${VERSION}" \
+            "${LINUX_X64_HEX}" \
+            "${LINUX_ARM64_HEX}" \
+            "${WIN_X64_HEX}" \
+            "${RELEASE_TAG}"
 
       - name: Verify Flake
         run: |
