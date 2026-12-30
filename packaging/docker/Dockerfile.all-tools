@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG BASE_IMAGE=ghcr.io/burgercrisis/slskdNPlusPlus:latest
+ARG BASE_IMAGE=ghcr.io/burgercrisis/slskdnplusplus:latest
 
 FROM ${BASE_IMAGE}
 
