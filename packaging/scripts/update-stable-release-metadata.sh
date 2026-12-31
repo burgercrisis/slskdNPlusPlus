@@ -100,7 +100,7 @@ linux_x64_hex = os.environ["LINUX_X64_HEX"]
 path = Path("packaging/flatpak/io.github.slskd.slskdn.yml")
 text = path.read_text()
 pattern = re.compile(
-    r"      # slskdn++ .*? Linux glibc x64\n"
+    r"      # slskdn\+\+ .*? Linux glibc x64\n"
     r"      - type: archive\n"
     r"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/.*/slskdn-main-linux-glibc-x64\.zip\n"
     r"        sha256: [0-9a-f]{64}\n",
