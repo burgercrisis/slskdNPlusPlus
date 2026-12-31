@@ -87,7 +87,7 @@ sed -i "s|^version: '.*'|version: '${VERSION}'|" packaging/snap/snapcraft.yaml
 sed -i "s|^    source: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/.*/slskdn-main-linux-glibc-x64.zip|    source: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/${RELEASE_TAG}/slskdn-main-linux-glibc-x64.zip|" packaging/snap/snapcraft.yaml
 sed -i "s|^    source-checksum: sha256/[0-9a-f]\{64\}|    source-checksum: sha256/${LINUX_X64_HEX}|" packaging/snap/snapcraft.yaml
 
-sed -i "s|# slskdN .* Linux .* x64|# slskdN ${VERSION} Linux glibc x64|" packaging/flatpak/io.github.slskd.slskdn.yml
+sed -i "s|# slskdn++ .* Linux .* x64|# slskdn++ ${VERSION} Linux glibc x64|" packaging/flatpak/io.github.slskd.slskdn.yml
 sed -i "s|# Install slskdN (from .*: slskd, slskd.dll, deps, wwwroot)|# Install slskdN (from slskdn-main-linux-glibc-x64.zip: slskd, slskd.dll, deps, wwwroot)|" packaging/flatpak/io.github.slskd.slskdn.yml
 python3 - <<PY_FLATPAK
 from pathlib import Path
@@ -100,14 +100,14 @@ linux_x64_hex = os.environ["LINUX_X64_HEX"]
 path = Path("packaging/flatpak/io.github.slskd.slskdn.yml")
 text = path.read_text()
 pattern = re.compile(
-    r"      # slskdN .*? Linux glibc x64\n"
+    r"      # slskdn++ .*? Linux glibc x64\n"
     r"      - type: archive\n"
     r"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/.*/slskdn-main-linux-glibc-x64\.zip\n"
     r"        sha256: [0-9a-f]{64}\n",
     re.S,
 )
 replacement = (
-    f"      # slskdN {version} Linux glibc x64\n"
+    f"      # slskdn++ {version} Linux glibc x64\n"
     f"      - type: archive\n"
     f"        url: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/{release_tag}/slskdn-main-linux-glibc-x64.zip\n"
     f"        sha256: {linux_x64_hex}\n"
