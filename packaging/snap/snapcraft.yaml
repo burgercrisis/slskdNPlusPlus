@@ -1,6 +1,6 @@
 name: slskdn
 base: core22
-version: '2026122200-slskdn.355'
+version: '20261222-slskdn.355'
 summary: slskdn++ — Curated distribution of slskdN with advanced features
 description: |
   slskdn++ is a curated distribution of slskdN with advanced features:
@@ -22,8 +22,8 @@ apps:
 parts:
   slskdn:
     plugin: dump
-    source: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/2026122200-slskdn.355/slskdn-main-linux-glibc-x64.zip
-    source-checksum: sha256/0000000000000000000000000000000000000000000000000000000000000000
+    source: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/build-main-20261222-slskdn.355/slskdn-main-linux-glibc-x64.zip
+    source-checksum: sha256/9294ba6c6cb6359467613feb44f919ebc1c3fba4a18c433d2f184a8c6f9fe661
     stage-packages:
       - libicu70
       - libssl3

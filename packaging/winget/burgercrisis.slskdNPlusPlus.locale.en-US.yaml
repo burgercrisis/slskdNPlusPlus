@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: burgercrisis.slskdNPlusPlus
+PackageVersion: "20261222.slskdn.355"
+PackageLocale: en-US
+Publisher: slskdN Team
+PublisherUrl: https://github.com/burgercrisis/slskdNPlusPlus
+        PublisherSupportUrl: https://github.com/burgercrisis/slskdNPlusPlus/issues
+        PackageName: slskdNPlusPlus
+        PackageUrl: https://github.com/burgercrisis/slskdNPlusPlus
+        License: AGPL-3.0-or-later
+        LicenseUrl: https://github.com/burgercrisis/slskdNPlusPlus/blob/main/LICENSE
+ShortDescription: Soulseek client with built-in SongID and Discovery Graph
+Description: |-
+  slskdn++ is an unofficial fork of slskd that treats identity and discovery as first-class product features instead of external scripts.
+  
+  Stable features include:
+  - SongID for YouTube, Spotify, text, and local-file identification
+  - Discovery Graph atlas across SongID, MusicBrainz, and search
+  - Multi-source downloads, auto-replace, and wishlist/background search
+  - Mesh, Solid, and package-manager friendly distribution
+Moniker: slskdn
+Tags:
+  - soulseek
+  - p2p
+  - music
+  - filesharing
+ReleaseNotes: |-
+  Stable Release 20261222-slskdn.355
+  
+  See https://github.com/burgercrisis/slskdNPlusPlus/releases/tag/build-main-20261222-slskdn.355 for details.
+ReleaseNotesUrl: https://github.com/burgercrisis/slskdNPlusPlus/releases/tag/build-main-20261222-slskdn.355
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

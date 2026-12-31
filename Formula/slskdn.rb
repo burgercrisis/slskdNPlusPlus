@@ -1,21 +1,11 @@
 class Slskdn < Formula
-  desc "slskdn++ — Curated distribution of slskdN with advanced features"
+  desc "Unofficial slskd fork with batteries-included Soulseek features"
   homepage "https://github.com/burgercrisis/slskdNPlusPlus"
   license "AGPL-3.0-or-later"
-  version "2026122200-slskdn.355"
-  on_macos do
-    on_arm do
-      url "https://github.com/burgercrisis/slskdNPlusPlus/releases/download/2026122200-slskdn.355/slskdn-main-osx-arm64.zip"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    end
-    on_intel do
-      url "https://github.com/burgercrisis/slskdNPlusPlus/releases/download/2026122200-slskdn.355/slskdn-main-osx-x64.zip"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    end
-  end
+  version "20261222-slskdn.355"
   on_linux do
-    url "https://github.com/burgercrisis/slskdNPlusPlus/releases/download/2026122200-slskdn.355/slskdn-main-linux-glibc-x64.zip"
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    url "https://github.com/burgercrisis/slskdNPlusPlus/releases/download/build-main-20261222-slskdn.355/slskdn-main-linux-glibc-x64.zip"
+    sha256 "9294ba6c6cb6359467613feb44f919ebc1c3fba4a18c433d2f184a8c6f9fe661"
   end
   def install
     libexec.install Dir["*"]

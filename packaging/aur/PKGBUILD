@@ -2,8 +2,8 @@
 # slskdn - Curated distribution of slskdN with advanced features (build from source)
 pkgname=slskdn
 _pkgname=slskd
-pkgver=2026122200.slskdn.355
-_release_tag=2026122200-slskdn.355
+pkgver=20261222.slskdn.355
+_release_tag=build-main-20261222-slskdn.355
 pkgrel=1
 _archive_root="slskdNPlusPlus-${pkgver//.slskdn/-slskdn}"
 pkgdesc="slskdn++, a curated distribution of slskdN with SongID, Discovery Graph, multi-source downloads, DHT mesh networking, auto-replace, wishlist, custom theme designer, and security hardening."

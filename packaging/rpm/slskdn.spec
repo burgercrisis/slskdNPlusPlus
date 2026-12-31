@@ -1,12 +1,12 @@
 Name:           slskdn
-Version:        2026122200.slskdn.355
+Version:        20261222.slskdn.355
 Release:        1%{?dist}
 Summary:        slskdn++, a curated distribution of slskdN with advanced features
 
 License:        AGPL-3.0-or-later
 URL:            https://github.com/burgercrisis/slskdNPlusPlus
 # Pre-built zip from GitHub releases (asset slskdn-main-linux-glibc-x64.zip). CI overwrites Version and Source0.
-Source0:        https://github.com/burgercrisis/slskdNPlusPlus/releases/download/2026122200-slskdn.355/slskdn-main-linux-glibc-x64.zip
+Source0:        https://github.com/burgercrisis/slskdNPlusPlus/releases/download/build-main-20261222-slskdn.355/slskdn-main-linux-glibc-x64.zip
 Source1:        slskd.service
 Source2:        slskd.yml
 Source3:        slskd.conf
@@ -176,11 +176,11 @@ echo ""
 
 %changelog
 * Tue Dec 22 2026 burgercrisis <slskdn@proton.me> - 2026122200.slskdn.355-1
-- Bump to 2026122200-slskdn.355 (slskdn-main-linux-glibc-x64.zip)
+- Bump to 20261222-slskdn.355 (slskdn-main-linux-glibc-x64.zip)
 - Update all metadata for slskdn++ fork (burgercrisis/slskdNPlusPlus)
 
 * Sat Mar 23 2026 snapetech <slskdn@proton.me> - 0.24.5.slskdn.97-1
-- Bump to 2026111723-slskdn.354 (slskdn-main-linux-glibc-x64.zip)
+- Bump to 20261222-slskdn.355 (slskdn-main-linux-glibc-x64.zip)
 
 * Sat Dec 06 2025 snapetech <slskdn@proton.me> - 0.24.1.slskdn.7-1
 - Fix race condition in SourceRankingService

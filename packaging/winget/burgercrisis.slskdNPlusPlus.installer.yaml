@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: burgercrisis.slskdNPlusPlus
+PackageVersion: "20261222.slskdn.355"
+InstallerType: zip
+ReleaseDate: 2026-12-31
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: slskd.exe
+  PortableCommandAlias: slskdn
+Commands:
+- slskdn
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/burgercrisis/slskdNPlusPlus/releases/download/build-main-20261222-slskdn.355/slskdn-main-win-x64.zip
+  InstallerSha256: 4ca86a83c64083f745dee1ec0bcc09d93fde0ec43fda9f3474024eaa34dbbbcd
+ManifestType: installer
+ManifestVersion: 1.6.0
