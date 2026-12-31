@@ -417,7 +417,7 @@ expect_literal Dockerfile 'COPY packaging/docker/slskdn-container-start /usr/loc
 expect_literal Dockerfile 'COPY packaging/docker/install-optional-media-tools /usr/local/bin/install-optional-media-tools'
 expect_literal Dockerfile 'COPY src/slskdN.VpnAgent src/slskdN.VpnAgent/.'
 expect_literal Dockerfile 'SLSKD_DOCKER_REVISION=$REVISION'
-expect_literal packaging/docker/Dockerfile.experimental-media 'ARG BASE_IMAGE=ghcr.io/burgercrisis/slskdNPlusPlus:latest'
+expect_literal packaging/docker/Dockerfile.experimental-media 'ARG BASE_IMAGE=ghcr.io/burgercrisis/slskdnplusplus:latest'
 expect_literal packaging/docker/Dockerfile.experimental-media 'FROM ${BASE_IMAGE}'
 expect_literal packaging/docker/Dockerfile.experimental-media 'openjdk-21-jre-headless'
 expect_literal packaging/docker/Dockerfile.experimental-media 'build-essential'
