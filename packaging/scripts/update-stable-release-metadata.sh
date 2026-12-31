@@ -6,10 +6,13 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
 VERSION="${1:-}"
+export VERSION
 LINUX_X64_HEX="${2:-}"
+export LINUX_X64_HEX
 LINUX_ARM64_HEX="${3:-}"
 WIN_X64_HEX="${4:-}"
 RELEASE_TAG="${5:-$VERSION}"
+export RELEASE_TAG
 
 if [[ -z "$VERSION" || -z "$LINUX_X64_HEX" || -z "$LINUX_ARM64_HEX" || -z "$WIN_X64_HEX" ]]; then
     echo "Usage: $0 <version> <linux-glibc-x64-sha256-hex> <linux-glibc-arm64-sha256-hex> <win-x64-sha256-hex> [release-tag]" >&2
