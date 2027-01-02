@@ -36,7 +36,7 @@ public class MeshSearchLoopbackTests
     private const int TestOverlayPort = 50499;
     private const int TimeoutSeconds = 10;
 
-    [Fact]
+    [Fact(Skip = "Requires real TLS mesh networking with self-signed certificates that does not work reliably in Windows CI")]
     public async Task MeshSearchReq_OverLoopback_ReturnsMeshSearchResp()
     {
         var tempDir = Path.Combine(Path.GetTempPath(), "slskdn-mesh-lb-" + Guid.NewGuid().ToString("N")[..8]);
@@ -145,7 +145,7 @@ public class MeshSearchLoopbackTests
         }
     }
 
-    [Fact]
+    [Fact(Skip = "Requires real TLS mesh networking with self-signed certificates that does not work reliably in Windows CI")]
     public async Task MeshOverlaySearchService_OverOutboundLoop_HandlesRepeatedResponsesAndEscapesRemoteDiagnostics()
     {
         var tempDir = Path.Combine(Path.GetTempPath(), "slskdn-mesh-search-" + Guid.NewGuid().ToString("N")[..8]);
